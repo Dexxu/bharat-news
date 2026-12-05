@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bharat News - Your trusted source for daily news updates in all Indian languages. Breaking news, politics, sports, entertainment, business, and more.">
+    <meta name="keywords" content="Indian news, Hindi news, Bengali news, Telugu news, Marathi news, Tamil news, Gujarati news, Kannada news, Malayalam news, Punjabi news, Odia news, Assamese news, Urdu news, breaking news">
+    <meta name="theme-color" content="#1a3c5e">
+    <meta property="og:title" content="Bharat News - Daily News in All Indian Languages">
+    <meta property="og:description" content="Your trusted source for daily news updates in 13 Indian languages">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/og-image.jpg">
+    <title>Bharat News - Daily News in All Indian Languages</title>
+
+    <!-- Preconnect for fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Google Fonts - Supporting all Indian scripts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600;700&family=Noto+Sans+Telugu:wght@300;400;500;600;700&family=Noto+Sans+Tamil:wght@300;400;500;600;700&family=Noto+Sans+Gujarati:wght@300;400;500;600;700&family=Noto+Sans+Kannada:wght@300;400;500;600;700&family=Noto+Sans+Malayalam:wght@300;400;500;600;700&family=Noto+Sans+Gurmukhi:wght@300;400;500;600;700&family=Noto+Sans+Oriya:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Top Bar -->
+    <div class="top-bar" role="banner" aria-label="Top navigation bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="top-bar-left">
+                    <span class="live-badge" aria-live="polite">
+                        <i class="fas fa-circle pulse"></i>
+                        <span data-i18n="live">LIVE</span>
+                    </span>
+                    <span class="last-updated" aria-label="Last updated">
+                        <i class="fas fa-clock"></i>
+                        <span id="last-updated" data-i18n="just-now">Just now</span>
+                    </span>
+                </div>
+                <div class="top-bar-center">
+                    <marquee class="breaking-news" behavior="scroll" direction="left" scrollamount="3" onmouseover="this.stop()" onmouseout="this.start()" aria-label="Breaking news ticker">
+                        <span class="breaking-label" data-i18n="breaking">BREAKING:</span>
+                        <span class="breaking-items" id="breaking-ticker"></span>
+                    </marquee>
+                </div>
+                <div class="top-bar-right">
+                    <div class="search-toggle" id="search-toggle" aria-label="Open search" tabindex="0" role="button">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" tabindex="0" role="button">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-sun"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header" role="banner">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <a href="/" class="logo" aria-label="Bharat News Home">
+                    <span class="logo-icon" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
+                            <path d="M14 24L21 31L34 17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <span class="logo-text">
+                        <span class="logo-main" data-i18n="site-name">Bharat News</span>
+                        <span class="logo-tagline" data-i18n="tagline">Voice of India</span>
+                    </span>
+                </a>
+
+                <!-- Language Selector -->
+                <div class="language-selector" id="language-selector">
+                    <button class="lang-btn" id="lang-btn" aria-expanded="false" aria-haspopup="listbox" aria-label="Select language">
+                        <span class="lang-flag" id="current-lang-flag">🇮🇳</span>
+                        <span class="lang-name" id="current-lang-name" data-i18n="english">English</span>
+                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <div class="lang-dropdown" id="lang-dropdown" role="listbox" aria-label="Available languages" hidden>
+                        <div class="lang-search">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="lang-search" placeholder="Search languages..." aria-label="Search languages">
+                        </div>
+                        <div class="lang-list" id="lang-list" role="listbox"></div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="main-nav" id="main-nav" role="navigation" aria-label="Main navigation">
+                    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+                        <span class="hamburger" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </span>
+                    </button>
+                    <ul class="nav-menu" id="nav-menu" role="menubar">
+                        <li role="none"><a href="/" class="nav-link active" role="menuitem" data-i18n="home" data-category="home">Home</a></li>
+                        <li role="none"><a href="#national" class="nav-link" role="menuitem" data-i18n="national" data-category="national">National</a></li>
+                        <li role="none"><a href="#international" class="nav-link" role="menuitem" data-i18n="international" data-category="international">International</a></li>
+                        <li role="none"><a href="#politics" class="nav-link" role="menuitem" data-i18n="politics" data-category="politics">Politics</a></li>
+                        <li role="none"><a href="#business" class="nav-link" role="menuitem" data-i18n="business" data-category="business">Business</a></li>
+                        <li role="none"><a href="#sports" class="nav-link" role="menuitem" data-i18n="sports" data-category="sports">Sports</a></li>
+                        <li role="none"><a href="#entertainment" class="nav-link" role="menuitem" data-i18n="entertainment" data-category="entertainment">Entertainment</a></li>
+                        <li role="none"><a href="#technology" class="nav-link" role="menuitem" data-i18n="technology" data-category="technology">Technology</a></li>
+                        <li role="none"><a href="#health" class="nav-link" role="menuitem" data-i18n="health" data-category="health">Health</a></li>
+                        <li role="none"><a href="#states" class="nav-link" role="menuitem" data-i18n="states" data-category="states">States</a></li>
+                        <li role="none"><a href="#opinion" class="nav-link" role="menuitem" data-i18n="opinion" data-category="opinion">Opinion</a></li>
+                        <li role="none"><a href="#more" class="nav-link nav-more" role="menuitem" data-i18n="more">More <i class="fas fa-chevron-down"></i></a>
+                            <ul class="nav-submenu" role="menu">
+                                <li role="none"><a href="#education" class="nav-sublink" role="menuitem" data-i18n="education">Education</a></li>
+                                <li role="none"><a href="#lifestyle" class="nav-sublink" role="menuitem" data-i18n="lifestyle">Lifestyle</a></li>
+                                <li role="none"><a href="#auto" class="nav-sublink" role="menuitem" data-i18n="auto">Auto</a></li>
+                                <li role="none"><a href="#travel" class="nav-sublink" role="menuitem" data-i18n="travel">Travel</a></li>
+                                <li role="none"><a href="#food" class="nav-sublink" role="menuitem" data-i18n="food">Food</a></li>
+                                <li role="none"><a href="#faith" class="nav-sublink" role="menuitem" data-i18n="faith">Faith</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+        <div class="search-container">
+            <header class="search-header">
+                <h2 id="search-title" data-i18n="search">Search News</h2>
+                <button class="search-close" id="search-close" aria-label="Close search">
+                    <i class="fas fa-times"></i>
+                </button>
+            </header>
+            <form class="search-form" id="search-form" role="search">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="search" id="search-input" placeholder="Search for news, topics, keywords..." autocomplete="off" aria-label="Search query" required>
+                    <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="search-filters">
+                    <label class="filter-group">
+                        <span data-i18n="category">Category:</span>
+                        <select id="search-category" aria-label="Filter by category">
+                            <option value="all" data-i18n="all-categories">All Categories</option>
+                        </select>
+                    </label>
+                    <label class="filter-group">
+                        <span data-i18n="language">Language:</span>
+                        <select id="search-language" aria-label="Filter by language">
+                            <option value="all" data-i18n="all-languages">All Languages</option>
+                        </select>
+                    </label>
+                    <label class="filter-group">
+                        <span data-i18n="date-range">Date Range:</span>
+                        <select id="search-date" aria-label="Filter by date">
+                            <option value="all" data-i18n="any-time">Any Time</option>
+                            <option value="today" data-i18n="today">Today</option>
+                            <option value="week" data-i18n="this-week">This Week</option>
+                            <option value="month" data-i18n="this-month">This Month</option>
+                        </select>
+                    </label>
+                </div>
+            </form>
+            <div class="search-results" id="search-results" role="region" aria-label="Search results" hidden>
+                <div class="search-results-header">
+                    <span class="results-count" id="results-count"></span>
+                    <div class="results-sort">
+                        <label for="sort-by" data-i18n="sort-by">Sort by:</label>
+                        <select id="sort-by" aria-label="Sort results">
+                            <option value="relevance" data-i18n="relevance">Relevance</option>
+                            <option value="date-desc" data-i18n="newest">Newest First</option>
+                            <option value="date-asc" data-i18n="oldest">Oldest First</option>
+                            <option value="popular" data-i18n="most-popular">Most Popular</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="results-grid" id="results-grid"></div>
+                <div class="search-pagination" id="search-pagination" hidden></div>
+            </div>
+            <div class="search-suggestions" id="search-suggestions" role="region" aria-label="Search suggestions">
+                <h3 data-i18n="trending-searches">Trending Searches</h3>
+                <div class="suggestion-tags" id="suggestion-tags"></div>
+                <h3 data-i18n="recent-searches">Recent Searches</h3>
+                <div class="recent-searches" id="recent-searches"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" role="main">
+        <!-- Hero Section -->
+        <section class="hero-section" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="hero-grid">
+                    <!-- Main Featured Article -->
+                    <article class="hero-main" id="hero-main" aria-labelledby="hero-main-title">
+                        <div class="hero-badge" id="hero-category" data-i18n="featured">Featured</div>
+                        <h1 id="hero-main-title" class="hero-title"></h1>
+                        <p class="hero-excerpt" id="hero-excerpt"></p>
+                        <div class="hero-meta">
+                            <span class="hero-author" id="hero-author"></span>
+                            <time class="hero-time" id="hero-time" datetime=""></time>
+                            <span class="hero-read-time" id="hero-read-time"></span>
+                        </div>
+                        <a href="#" class="btn btn-primary btn-lg" id="hero-link" data-i18n="read-more">Read Full Story</a>
+                    </article>
+
+                    <!-- Side Featured Articles -->
+                    <div class="hero-side" id="hero-side" aria-labelledby="hero-side-title">
+                        <h2 id="hero-side-title" class="section-title visually-hidden" data-i18n="top-stories">Top Stories</h2>
+                        <div class="hero-side-grid" id="hero-side-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Breaking News Banner -->
+        <section class="breaking-banner" id="breaking-banner" aria-live="polite" aria-label="Breaking news" hidden>
+            <div class="container">
+                <div class="breaking-content">
+                    <span class="breaking-icon">
+                        <i class="fas fa-bolt"></i>
+                        <span data-i18n="breaking-news">BREAKING NEWS</span>
+                    </span>
+                    <div class="breaking-items-scroll" id="breaking-items-scroll"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Sections -->
+        <section class="category-section" id="national" aria-labelledby="national-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="national-title" class="section-title" data-i18n="national">National</h2>
+                    <div class="section-actions">
+                        <select class="section-lang-filter" id="national-lang" aria-label="Filter by language">
+                            <option value="all" data-i18n="all-languages">All Languages</option>
+                        </select>
+                        <a href="#national" class="btn btn-outline btn-sm view-all" data-i18n="view-all">View All</a>
+                    </div>
+                </header>
+                <div class="news-grid" id="national-grid" role="feed" aria-label="National news"></div>
+            </div>
+        </section>
+
+        <section class="category-section" id="international" aria-labelledby="international-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="international-title" class="section-title" data-i18n="international">International</h2>
+                    <div class="section-actions">
+                        <select class="section-lang-filter" id="international-lang" aria-label="Filter by language">
+                            <option value="all" data-i18n="all-languages">All Languages</option>
+                        </select>
+                        <a href="#international" class="btn btn-outline btn-sm view-all" data-i18n="view-all">View All</a>
+                    </div>
+                </header>
+                <div class="news-grid" id="international-grid" role="feed" aria-label="International news"></div>
+            </div>
+        </section>
+
+        <section class="category-section" id="politics" aria-labelledby="politics-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="politics-title" class="section-title" data-i18n="politics">Politics</h2>
+                    <div class="section-actions">
+                        <select class="section-lang-filter" id="politics-lang" aria-label="Filter by language">
+                            <option value="all" data-i18n="all-languages">All Languages</option>
+                        </select>
+                        <a href="#politics" class="btn btn-outline btn-sm view-all" data-i18n="view-all">View All</a>
+                    </div>
+                </header>
+                <div class="news-grid" id="politics-grid" role="feed" aria-label="Politics news"></div>
+            </div>
+        </section>
+
+        <section class="category-section" id="business" aria-labelledby="business-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="business-title" class="section-title" data-i18n="business">Business</h2>
+                    <div class="section-actions">
+                        <select class="section-lang-filter" id="business-lang" aria-label="Filter by language">
+                            <option value="all" data-i18n="all-languages">All Languages</option>
+                        </select>
+                        <a href="#business" class="btn btn-outline btn-sm view-all" data-i18n="view-all">View All</a>
+                    </div>
+                </header>
+                <div class="news-grid" id="business-grid" role="feed" aria-label="Business news"></div>
+            </div>
+        </section>
+
+        <section class="category-section" id="sports" aria-labelledby="sports-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="sports-title" class="section-title" data-i18n="sports">Sports</h2>
+                    <div class="section-actions">
+                        <select class="section-lang-filter" id="sports-lang" aria-label="Filter by language">
+                            <option value="all" data-i18n="all-languages">All Languages</option>
+                        </select>
+                        <a href="#sports" class="btn btn-outline btn-sm view-all" data-i18n="view-all">View All</a>
+                    </div>
+                </header>
+                <div class="news-grid" id="sports-grid" role="feed" aria-label="Sports news"></div>
+            </div>
+        </section>
+
+        <section class="category-section" id="entertainment" aria-labelledby="entertainment-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="entertainment-title" class="section-title" data-i18n="entertainment">Entertainment</h2>
+                    <div class="section-actions">
+                        <select class="section-lang-filter" id="entertainment-lang" aria-label="Filter by language">
+                            <option value="all" data-i18n="all-languages">All Languages</option>
+                        </select>
+                        <a href="#entertainment" class="btn btn-outline btn-sm view-all" data-i18n="view-all">View All</a>
+                    </div>
+                </header>
+                <div class="news-grid" id="entertainment-grid" role="feed" aria-label="Entertainment news"></div>
+            </div>
+        </section>
+
+        <section class="category-section" id="technology" aria-labelledby="technology-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="technology-title" class="section-title" data-i18n="technology">Technology</h2>
+                    <div class="section-actions">
+                        <select class="section-lang-filter" id="technology-lang" aria-label="Filter by language">
+                            <option value="all" data-i18n="all-languages">All Languages</option>
+                        </select>
+                        <a href="#technology" class="btn btn-outline btn-sm view-all" data-i18n="view-all">View All</a>
+                    </div>
+                </header>
+                <div class="news-grid" id="technology-grid" role="feed" aria-label="Technology news"></div>
+            </div>
+        </section>
+
+        <section class="category-section" id="health" aria-labelledby="health-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="health-title" class="section-title" data-i18n="health">Health</h2>
+                    <div class="section-actions">
+                        <select class="section-lang-filter" id="health-lang" aria-label="Filter by language">
+                            <option value="all" data-i18n="all-languages">All Languages</option>
+                        </select>
+                        <a href="#health" class="btn btn-outline btn-sm view-all" data-i18n="view-all">View All</a>
+                    </div>
+                </header>
+                <div class="news-grid" id="health-grid" role="feed" aria-label="Health news"></div>
+            </div>
+        </section>
+
+        <!-- States Section -->
+        <section class="category-section states-section" id="states" aria-labelledby="states-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="states-title" class="section-title" data-i18n="states">States</h2>
+                    <div class="section-actions">
+                        <a href="#states" class="btn btn-outline btn-sm view-all" data-i18n="view-all">View All</a>
+                    </div>
+                </header>
+                <div class="states-nav" id="states-nav" role="tablist" aria-label="Select state">
+                    <!-- State tabs will be populated by JS -->
+                </div>
+                <div class="states-content" id="states-content">
+                    <!-- State content panels will be populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Opinion Section -->
+        <section class="category-section opinion-section" id="opinion" aria-labelledby="opinion-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="opinion-title" class="section-title" data-i18n="opinion">Opinion</h2>
+                    <div class="section-actions">
+                        <a href="#opinion" class="btn btn-outline btn-sm view-all" data-i18n="view-all">View All</a>
+                    </div>
+                </header>
+                <div class="opinion-grid" id="opinion-grid" role="feed" aria-label="Opinion articles"></div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section" aria-labelledby="newsletter-title">
+            <div class="container">
+                <div class="newsletter-card">
+                    <div class="newsletter-content">
+                        <h2 id="newsletter-title" data-i18n="newsletter-title">Stay Informed</h2>
+                        <p data-i18n="newsletter-desc">Get the latest news delivered straight to your inbox in your preferred language</p>
+                    </div>
+                    <form class="newsletter-form" id="newsletter-form" novalidate>
+                        <div class="form-group">
+                            <label for="newsletter-email" class="visually-hidden" data-i18n="email">Email Address</label>
+                            <input type="email" id="newsletter-email" placeholder="Enter your email" required aria-describedby="newsletter-help">
+                            <span id="newsletter-help" class="visually-hidden" data-i18n="email-help">Enter your email address to subscribe</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="newsletter-lang" class="visually-hidden" data-i18n="preferred-language">Preferred Language</label>
+                            <select id="newsletter-lang" aria-label="Preferred language for newsletter">
+                                <option value="en" data-i18n="english">English</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" data-i18n="subscribe">Subscribe</button>
+                        <p class="newsletter-note" data-i18n="newsletter-note">We respect your privacy. Unsubscribe anytime.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- About -->
+                <div class="footer-col footer-about">
+                    <a href="/" class="footer-logo" aria-label="Bharat News Home">
+                        <span class="logo-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
+                                <path d="M14 24L21 31L34 17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="logo-text">
+                            <span class="logo-main" data-i18n="site-name">Bharat News</span>
+                        </span>
+                    </a>
+                    <p class="footer-tagline" data-i18n="footer-tagline">India's most trusted multilingual news platform delivering accurate, unbiased news in 13 Indian languages.</p>
+                    <div class="social-links" role="list" aria-label="Social media links">
+                        <a href="#" class="social-link" aria-label="Facebook" role="listitem"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter" role="listitem"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="YouTube" role="listitem"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram" role="listitem"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn" role="listitem"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link" aria-label="Telegram" role="listitem"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-col">
+                    <h3 class="footer-title" data-i18n="quick-links">Quick Links</h3>
+                    <ul class="footer-links" role="list">
+                        <li><a href="#national" data-i18n="national">National</a></li>
+                        <li><a href="#international" data-i18n="international">International</a></li>
+                        <li><a href="#politics" data-i18n="politics">Politics</a></li>
+                        <li><a href="#business" data-i18n="business">Business</a></li>
+                        <li><a href="#sports" data-i18n="sports">Sports</a></li>
+                        <li><a href="#entertainment" data-i18n="entertainment">Entertainment</a></li>
+                        <li><a href="#technology" data-i18n="technology">Technology</a></li>
+                        <li><a href="#health" data-i18n="health">Health</a></li>
+                    </ul>
+                </div>
+
+                <!-- Languages -->
+                <div class="footer-col">
+                    <h3 class="footer-title" data-i18n="languages">Languages</h3>
+                    <ul class="footer-links footer-lang-list" id="footer-lang-list" role="list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+
+                <!-- States -->
+                <div class="footer-col">
+                    <h3 class="footer-title" data-i18n="states">States</h3>
+                    <ul class="footer-links footer-states-list" id="footer-states-list" role="list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div class="footer-col">
+                    <h3 class="footer-title" data-i18n="legal">Legal</h3>
+                    <ul class="footer-links" role="list">
+                        <li><a href="#privacy" data-i18n="privacy-policy">Privacy Policy</a></li>
+                        <li><a href="#terms" data-i18n="terms-of-service">Terms of Service</a></li>
+                        <li><a href="#editorial" data-i18n="editorial-policy">Editorial Policy</a></li>
+                        <li><a href="#corrections" data-i18n="corrections">Corrections</a></li>
+                        <li><a href="#contact" data-i18n="contact-us">Contact Us</a></li>
+                        <li><a href="#advertise" data-i18n="advertise">Advertise</a></li>
+                        <li><a href="#careers" data-i18n="careers">Careers</a></li>
+                        <li><a href="#sitemap" data-i18n="sitemap">Sitemap</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2024 <span data-i18n="site-name">Bharat News</span>. <span data-i18n="all-rights">All rights reserved.</span></p>
+                </div>
+                <div class="footer-badges">
+                    <span class="badge" data-i18n="made-in-india">Made in India 🇮🇳</span>
+                    <span class="badge" data-i18n="secure">Secure &amp; Encrypted</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top" hidden>
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Cookie Consent -->
+    <div class="cookie-consent" id="cookie-consent" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-desc" hidden>
+        <div class="cookie-content">
+            <h3 id="cookie-title" data-i18n="cookies-title">We Value Your Privacy</h3>
+            <p id="cookie-desc" data-i18n="cookies-desc">We use cookies to enhance your experience, analyze traffic, and personalize content. By clicking "Accept All", you consent to our use of cookies.</p>
+            <div class="cookie-actions">
+                <button class="btn btn-outline" id="cookie-reject" data-i18n="reject-all">Reject All</button>
+                <button class="btn btn-primary" id="cookie-accept" data-i18n="accept-all">Accept All</button>
+                <button class="btn btn-text" id="cookie-customize" data-i18n="customize">Customize</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Scripts -->
+    <script src="languages.js"></script>
+    <script src="news-data.js"></script>
+    <script src="components.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

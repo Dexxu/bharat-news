@@ -1,0 +1,93 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: bharat-news-db
+    environment:
+      POSTGRES_USER: bharatnews
+      POSTGRES_PASSWORD: bharatnews_dev_password
+      POSTGRES_DB: bharat_news
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bharatnews -d bharat_news"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis for caching/sessions (optional)
+  redis:
+    image: redis:7-alpine
+    container_name: bharat-news-redis
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Main Application
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bharat-news-app
+    environment:
+      - DATABASE_URL=postgresql://bharatnews:bharatnews_dev_password@postgres:5432/bharat_news
+      - NEXTAUTH_URL=http://localhost:3000
+      - NEXTAUTH_SECRET=your-super-secret-key-change-in-production
+      - NODE_ENV=development
+      - RSS_FETCH_INTERVAL_MINUTES=30
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src
+      - ./prisma:/app/prisma
+      - ./scripts:/app/scripts
+      - ./package.json:/app/package.json
+      - ./pnpm-lock.yaml:/app/pnpm-lock.yaml
+      - ./tsconfig.json:/app/tsconfig.json
+      - ./next.config.js:/app/next.config.js
+      - ./tailwind.config.ts:/app/tailwind.config.ts
+    command: >
+      sh -c "pnpm db:push && pnpm dev"
+
+  # RSS Fetcher (background worker)
+  rss-fetcher:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bharat-news-rss
+    environment:
+      - DATABASE_URL=postgresql://bharatnews:bharatnews_dev_password@postgres:5432/bharat_news
+      - NODE_ENV=production
+      - RSS_FETCH_INTERVAL_MINUTES=30
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src
+      - ./prisma:/app/prisma
+      - ./scripts:/app/scripts
+    command: >
+      sh -c "pnpm prisma generate && node scripts/scheduler.js"
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  default:
+    name: bharat-news-network
